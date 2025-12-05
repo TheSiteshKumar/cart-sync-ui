@@ -7,17 +7,13 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      router.push('/products');
-    } else {
-      router.push('/login');
-    }
+    // Always redirect to products - allow browsing without login
+    router.push('/products');
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600">
-      <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-white"></div>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+      <div className="text-gray-600">Loading...</div>
     </div>
   );
 }
